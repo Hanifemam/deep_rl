@@ -173,23 +173,23 @@ class QLearning(TabularAgent):
     
 env = gym.make("Taxi-v4")
 
-# agent = SarsaAgent(
-#     env=env,
-#     learning_rate=0.1,
-#     gamma=0.95,
-#     epsilon=1.0,
-#     epsilon_decay=0.9995,
-#     minimum_epsilon=0.05,
-# )
+agent = SarsaAgent(
+    env=env,
+    learning_rate=0.1,
+    gamma=0.95,
+    epsilon=1.0,
+    epsilon_decay=0.9995,
+    minimum_epsilon=0.05,
+)
 
-# agent.train(number_of_episodes=20_000)
+agent.train(number_of_episodes=20_000)
 
-# print(agent.q_values.shape)
+print(agent.q_values.shape)
 
-# policy = agent.extract_policy()
+policy = agent.extract_policy()
 
-# print(policy.shape)
-# print(policy[:20])
+print(policy.shape)
+print(policy[:20])
 
 agent = QLearning(
     env=env,
